@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coimbra Express</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Coimbra Express - Seu E-commerce de Tecnologia</title>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Ícones (Font Awesome) - CDN -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    integrity="sha512-Fo3rlrZj/k7ujTnHq6V2bYJBp8cZt5YHnZ6b5i0X0y7Xy2i2n0mN2F+7q9r3s7Qf3mWlYg1O1xO4/3e8u2Qw0A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <meta name="description" content="Compre celulares, fones, carregadores e muito mais na Coimbra Express. Ofertas imperdíveis e entrega para todo o Brasil." />
+</head>
+<body>
+  <header class="main-header">
+    <div class="top-bar container">
+      <div class="left-section">
+        <button class="menu-button" id="menuToggle" aria-label="Abrir menu de navegação">&#9776;</button>
+        <img src="logo.png" alt="" width="60px" height="60px">
+        <div class="cep-info" aria-label="Informações de entrega por CEP">
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> A entrega será feita em :</span>
+          <a href="#" aria-label="Atualizar CEP">Atualizar CEP</a>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" aria-label="Pesquisar no site" action="#" method="get">
+        <label for="searchInput" class="visually-hidden">Pesquisar</label>
+        <input id="searchInput" name="q" type="search" placeholder="Pesquisar em coimbraexpress.com.br" />
+        <button class="search-button" type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+
+            <div class="right-section">
+        <a href="/registro.html" class="login-button" aria-label="Fazer login">Faça seu login:</a>
+        <a href="carrinho.html" class="cart-button" aria-label="Abrir carrinho">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          Carrinho
+          <span class="cart-count" aria-label="Quantidade de itens no carrinho">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <div class="container">
+        <ul>
+          <li><a href="#">Todos</a></li>
+          <li><a href="index.html">Celulares</a></li>
+          <li><a href="fones.html">Fones</a></li>
+          <li><a href="carregadores.html">Carregadores</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Banner de Ofertas com contador -->
+    <section class="offers-banner" data-countdown-hours="72" aria-live="polite">
+      <div class="container offers-content">
+        <span class="offers-text">OFERTAS</span>
+        <span class="timer-text">TERMINA EM: <span class="countdown" id="countdown">⏱️ 02D 20:00:00</span></span>
+      </div>
+    </section>
+
+    <!-- Produtos -->
+    <section class="products-section">
+      <div class="container">
+        <div class="product-grid">
+          <!-- Produto 1 -->
+          <article class="product-card">
+            <img
+              src="iphone-16.jpg"
+              alt="iPhone 16 Pro Max Apple 256GB, Titânio Natural"
+              loading="lazy"
+              width="500"
+              height="500"
+            />
+            <h3 class="product-title">iPhone 16 Pro Max Apple 256GB, Titânio Natural</h3>
+            <p class="product-price">R$ 9.000,00</p>
+            <button class="buy-button" type="button" aria-label="Comprar iPhone 16 Pro Max">COMPRAR</button>
+          </article>
+
+          <!-- Produto 2 -->
+          <article class="product-card">
+            <img
+              src="iphone-15.jpg"
+              alt="iPhone 15 Apple 256GB, Preto"
+              loading="lazy"
+              width="500"
+              height="500"
+            />
+            <h3 class="product-title">iPhone 15 Apple 256GB, Preto</h3>
+            <p class="product-price">R$ 4.000,00</p>
+            <button class="buy-button" type="button" aria-label="Comprar iPhone 15">COMPRAR</button>
+          </article>
+
+          <!-- Produto 3 -->
+          <article class="product-card">
+            <img
+              src="iphone-16-plus.jpg"
+              alt="iPhone 16 Plus Apple 256GB, Preto"
+              loading="lazy"
+              width="500"
+              height="500"
+            />
+            <h3 class="product-title">iPhone 16 Plus Apple 256GB, Preto</h3>
+            <p class="product-price">R$ 6.000,00</p>
+            <button class="buy-button" type="button" aria-label="Comprar iPhone 16 Plus">COMPRAR</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4>Atendimento:</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+        <div class="footer-column">
+          <h4>Loja Física</h4>
+          <p>08:00 às 20:00 - Segunda à Sábado, horário</p>
+          <p>de Brasília (exceto Domingo e feriados)</p>
+        </div>
+        <div class="footer-column">
+          <h4>Vendas Pessoa Jurídica</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-media">
+          <p>Mídias sociais:</p>
+          <a href="#" aria-label="LinkedIn"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="32" height="32" fill="url(#pattern0_17_15)"/>
+<defs>
+<pattern id="pattern0_17_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_17_15" transform="scale(0.03125)"/>
+</pattern>
+<image id="image0_17_15" width="32" height="32" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAW1JREFUWIXtlb1KA0EURs8NgrG0shHx5wkMiASsBcEH0NJGOzWVIPgKtmJhYyMhhZVooRGsRPABIvjTCEZiYSOoMZ9FwrIuM6vI7jbJV+3ce+AeZpkZ6PZYeCEpD6wABeAB2DGzp0xMJOUlXetnGpImshJYkzvlNOfmQt8FDzOZlcC9h7lNUyCIpCFJz5Htb0qayUSgIzEm6UBSTdJxpsO7NsFFJGkc2HAwFTM7DXG7DqZsZtXOnbEOzAKjnV4duAD2zOzcayKp6LkHShHOlVVJi5LePH1Jaknajs7NRQv/TBHYBwZiGANKkpbTEFgA+v7IbkkK2KQEovmK6Q0DU2kIPALzQD/tXzEHNDzsdBoCS2Z2ZGYfZvZpZifApocdSVqgDpw56lUPP5i0QM3MWo76HeCqB6clKYFXV9HMBLy7WkkLNGN6rh0IktYx/HN6Aj2BnkD4CX0BKg7mJrJ2MVcxMw5pP1DhXP6u1i35Bp3T880UWMLJAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>
+<i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="#" aria-label="TikTok"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="32" height="32" fill="url(#pattern0_17_16)"/>
+<defs>
+<pattern id="pattern0_17_16" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_17_16" transform="scale(0.03125)"/>
+</pattern>
+<image id="image0_17_16" width="32" height="32" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAf1JREFUWIXFlz1oFFEURs+TVRILXQUhROzUQq2UdGKlBPGnELXUQrSxESvF1kKwlAgSGyGFiBAQtUinNoJpFCsJWMRtNa4gaojHYtdl2X0zeTNjnK/buffd78yby70sVJQ66bCW1XUp55OSSqgBjNcJAHCkboDLaqgT4ABwvk4AgCn1YJ0AG4E59ULW51hrAIBR4D4wr15Sd6ob/ln1jDmQolH4PzeQq7UC+Am8qxPgFzAB3AA+V6qk7lKvqTPqC/WlerYvHuuBdl98k3pOfay2B3sgz3ivOpfRQNdXAfiWU7ep7rG7rBoZSReBu1nxKgohLAFLf38P9YB6FbhX0XzVHRAFUA8Dt4sUqArQe0u1AUwNQnX1A3gIzAMjwNuKgMMAwClgdyTnPXAyhPAxo0bsbYvfAHAmEm8DR0MIn1ILFlX/dU9E4tMlzYs1oZ1VuSMSf1XCvDhACEFgORI3ocaWyLPvhQC6+hqJ70+oEctppQL0pM5GRmpLbeac2ap+iZx7kOrbfwPPI/Fx4JG6OWLeBJ4CMcAnqQC9ZlFHgAVgeyRvkc6Qeg2sAIeAK8C2SO4HYF8IIdZT+equzSr6rZ4obDwAcacCwM1K5l2AhjpdwvyWiX9IU0FOq4sJxgvqsbI+uRNLXU9nSR2nM6rH6AynFvAGmAWehRBWygL8AVr3XdVQVWw4AAAAAElFTkSuQmCC"/>
+</defs>
+</svg>
+<i class="fab fa-tiktok" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="32" height="32" fill="url(#pattern0_17_17)"/>
+<defs>
+<pattern id="pattern0_17_17" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_17_17" transform="scale(0.03125)"/>
+</pattern>
+<image id="image0_17_17" width="32" height="32" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAn1JREFUWIW1l8tOU1EUhtepoSaWtnP1CQQj1MsYeQEq3h5Bx84MiGNACQSiMU4JE1JFcVb1DXQCJpjiRJ0IIy1OtOZzsHd1dXkuu/HwJyfZ3f3X+v+z176cHUkMgKKIXBKRCRGpichJESnFcVPwXUQ+i8hbEdkQkY0oin5kRgGXgQ/kj11gMk34CHDvEIQt5oFCnAEr/gWYBkaAfodfgBIw6nPsmdxzccOusQ6U+xVNMVMBGkaj3v2zSG/N14EoL3FlomBMtICiANfNsOf55ieAx8AF/7tqynFVgDXVMZ2XuBe86fM+Un0zSm9VgPeq40xA0tPAErANHPhnG1gEhg33GHADOK76RpXejgBt1TGYInwUeAD8IhkdYAW3kSXlKSt+W3R0hvjrFGGLVxkm/moGGnhoBJ4DY7i1XgIuApuGs5yLAVzN9bDfTkk8pXgdYCgPA4v6zZPEFV+PxEIeBt4pyliAgXHF38rDQNAqUXw9y79lGfj3VIrhB3A09DaeGRti4JNqnw/gn1Ptj3kYaKr2rQC+5jQTWV0EzIFh3JLqYiol17TidYBTmZpZBnzACr3Y9LN90D/jwAvDWQp66UADReAl4WgCA6EG9DJL/BbwJpbpLYdFB3dSpolXFP+rPY5HkgJVgiFgAdjy5tu+fZ+Empv4mtLbsR8kd7IS/C+Au0pvVYBrqmMPqByieBXYV3pXurXdVZ0NwnbIfsULwFOl0/ozV4BJM5kaQDVH8SrwxGhMWNK8IezjPiBrBBxCMaJlHztjhh1gNi6gAMxx+JglrcRAHVefvNHCDrv0Hp3axICI1MVdz8+Ku573W4YDcdfzN+Ku58+iKPppSb8BhPzL3Sav1dMAAAAASUVORK5CYII="/>
+</defs>
+</svg>
+<i class="fab fa-instagram" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="security-badges" aria-label="Selos de segurança">
+          <img src="/empresa-campeã.png" alt="Empresa Campeã" loading="lazy" height="30" />
+          <img src="/google.png" alt="Google Site Seguro" loading="lazy" height="30" />
+          <img src="site-blindado.png" alt="Site Blindado" loading="lazy" height="30" />
+          <img src="ebit.png" alt="Ebit" loading="lazy" height="30" />
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+</body>
+</html>

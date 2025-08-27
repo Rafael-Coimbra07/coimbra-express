@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro - Kabum</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    /* Reaproveitar header kabum */
+    header {
+      background-color: #0d3b66;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .header-left img.logo {
+      height: 40px;
+    }
+    .header-search {
+      flex-grow: 1;
+      margin: 0 20px;
+      position: relative;
+    }
+    .header-search input {
+      width: 100%;
+      padding: 8px 40px 8px 10px;
+      border-radius: 3px;
+      border: none;
+      font-size: 14px;
+    }
+    .header-search button {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #ff7f00;
+      border: none;
+      color: white;
+      padding: 0 15px;
+      cursor: pointer;
+      border-radius: 0 3px 3px 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-right button {
+      background-color: #ff7f00;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .header-right .cart {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .header-right .cart img {
+      height: 25px;
+    }
+    .header-right .cart span {
+      background-color: #ff7f00;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+      margin-left: -10px;
+      margin-top: -10px;
+      position: absolute;
+    }
+
+    main {
+      max-width: 600px;
+      background-color: white;
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    main h2 {
+      color: #ff7f00;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    input[type="radio"] {
+      margin-right: 6px;
+      cursor: pointer;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    input[type="tel"]:focus,
+    select:focus {
+      border-color: #ff7f00;
+      outline: none;
+    }
+    .btn-google, .btn-apple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      width: 48%;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid #d43b3b;
+      color: #d43b3b;
+      background: white;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .btn-google:hover {
+      background-color: #d43b3b;
+      color: white;
+    }
+    .btn-apple {
+      border-color: #333;
+      color: #333;
+    }
+    .btn-apple:hover {
+      background-color: #333;
+      color: white;
+    }
+    .btn-google svg,
+    .btn-apple svg {
+      margin-right: 8px;
+      height: 18px;
+      width: 18px;
+      fill: currentColor;
+    }
+    .or-separator {
+      text-align: center;
+      margin: 15px 0 20px 0;
+      color: #888;
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+    }
+    .or-separator::before,
+    .or-separator::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background-color: #ccc;
+    }
+    .or-separator::before {
+      left: 0;
+    }
+    .or-separator::after {
+      right: 0;
+    }
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+    .row > .form-group {
+      flex: 1;
+    }
+    .checkbox-group {
+      font-size: 12px;
+      color: #555;
+      margin-top: 5px;
+      line-height: 1.3;
+    }
+    .checkbox-group label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] {
+      margin-right: 8px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    .btn-submit {
+      background-color: #ff7f00;
+      border: none;
+      width: 100%;
+      padding: 15px 0;
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+    .btn-submit:hover {
+      background-color: #e76a00;
+    }
+    .footer-link {
+      font-size: 13px;
+      text-align: center;
+      margin-top: 15px;
+      color: #666;
+    }
+    .footer-link a {
+      color: #ff7f00;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="top-bar container">
+      <div class="left-section">
+        <button class="menu-button" id="menuToggle" aria-label="Abrir menu de navegação">&#9776;</button>
+        <img src="logo.png" alt="Coimbra Express Logo" width="60" height="60" />
+        <div class="cep-info" aria-label="Informações de entrega por CEP">
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> A entrega será feita em :</span>
+          <a href="#" aria-label="Atualizar CEP">Atualizar CEP</a>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" aria-label="Pesquisar no site" action="#" method="get">
+        <label for="searchInput" class="visually-hidden">Pesquisar</label>
+        <input id="searchInput" name="q" type="search" placeholder="Pesquisar em coimbraexpress.com.br" />
+        <button class="search-button" type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="right-section">
+        <a href="/registro.html" class="login-button" aria-label="Fazer login">Faça seu login:</a>
+        <a href="carrinho.html" class="cart-button" aria-label="Abrir carrinho">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          Carrinho
+          <span class="cart-count" aria-label="Quantidade de itens no carrinho">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <div class="container">
+        <ul>
+          <li><a href="#">Todos</a></li>
+          <li><a href="index.html">Celulares</a></li>
+          <li><a href="fones.html">Fones</a></li>
+          <li><a href="carregadores.html">Carregadores</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h2>CRIAR CONTA</h2>
+
+    <form>
+      <div class="form-group">
+        <label>Tipo de conta</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tipoConta" value="pf" checked /> Pessoa Física</label>
+          <label><input type="radio" name="tipoConta" value="pj" /> Pessoa Jurídica</label>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <button type="button" class="btn-google" aria-label="Cadastrar com Google">
+          <svg viewBox="0 0 24 24"><path d="M21.35 11.1H12v2.8h5.1a4.35 4.35 0 01-1.85 2.85v2.35h3a7.8 7.8 0 002.9-6.2 7.9 7.9 0 00-.65-2.8z" fill="#EA4335"/></svg>
+          Cadastrar com o <strong>Google</strong>
+        </button>
+        <button type="button" class="btn-apple" aria-label="Cadastrar com Apple">
+          <svg viewBox="0 0 24 24"><path d="M16.365 1.43c-.606.737-1.282 1.517-2.112 1.547-.825.03-1.672-.837-2.75-.837-1.16 0-2.49.7-3.16 1.78-1.367 2.348-.35 5.81 1.236 7.708.833 1.093 1.805 2.32 3.085 2.277 1.19-.038 1.632-.766 3.057-.766.65 0 1.7.736 2.855.71.476-.012 1.8-.612 2.73-1.918-4.635-2.765-3.94-8.6-.206-9.414z" fill="#000"/></svg>
+          Cadastrar com a <strong>Apple</strong>
+        </button>
+      </div>
+
+      <div class="or-separator">OU</div>
+
+      <div class="row">
+        <div class="form-group">
+          <input type="text" placeholder="Nome completo*" required />
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="CPF*" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <select required>
+            <option value="" disabled selected>Gênero**</option>
+            <option value="homem">Homem</option>
+            <option value="mulher">Mulher</option>
+            <option value="outros">Outros</option>
+            <option value="nao-especificar">Não especificar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="date" placeholder="Data de nascimento*" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <input type="tel" placeholder="Telefone celular*" required />
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="E-mail*" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <input type="password" placeholder="Crie sua senha*" required />
+        </div>
+        <div class="form-group">
+          <input type="password" placeholder="Confirme sua senha*" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <select required>
+          <option value="" disabled selected>Onde você conheceu o KaBuM!*</option>
+          <option value="google">Google</option>
+          <option value="amigos">Amigos</option>
+          <option value="rede-social">Rede Social</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="checkbox-group">
+        <label><input type="checkbox" checked /> Quero receber ofertas e novidades por e-mail, SMS, WhatsApp ou mensagens nos App's KaBuM!</label>
+      </div>
+
+      <div class="checkbox-group" style="margin-bottom: 30px;">
+        <label>
+          <input type="checkbox" checked required />
+          Li e estou de acordo com as <a href="#" style="color:#ff7f00; text-decoration:underline;">políticas da empresa e políticas de privacidade.*</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">CONTINUAR</button>
+    </form>
+
+    <div class="footer-link">
+      Já possui cadastro? <a href="#">ENTRAR</a>
+    </div>
+  </main>
+
+  <!-- Coloque seu footer aqui se quiser -->
+
+    <footer class="main-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4>Atendimento:</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+        <div class="footer-column">
+          <h4>Loja Física</h4>
+          <p>08:00 às 20:00 - Segunda à Sábado, horário</p>
+          <p>de Brasília (exceto Domingo e feriados)</p>
+        </div>
+        <div class="footer-column">
+          <h4>Vendas Pessoa Jurídica</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-media">
+          <p>Mídias sociais:</p>
+          <a href="#" aria-label="LinkedIn">
+            <!-- SVG LinkedIn -->
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect width="32" height="32" fill="url(#pattern0_17_15)" />
+              <defs>
+                <pattern
+                  id="pattern0_17_15"
+                  patternContentUnits="objectBoundingBox"
+                  width="1"
+                  height="1"
+                >
+                  <use
+                    xlink:href="#image0_17_15"
+                    transform="scale(0.03125)"
+                  />
+                </pattern>
+                <image
+                  id="image0_17_15"
+                  width="32"
+                  height="32"
+                  preserveAspectRatio="none"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAW1JREFUWIXtlb1KA0EURs8NgrG0shHx5wkMiASsBcEH0NJGOzWVIPgKtmJhYyMhhZVooRGsRPABIvjTCEZiYSOoMZ9FwrIuM6vI7jbJV+3ce+AeZpkZ6PZYeCEpD6wABeAB2DGzp0xMJOUlXetnGpImshJYkzvlNOfmQt8FDzOZlcC9h7lNUyCIpCFJz5Htb0qayUSgIzEm6UBSTdJxpsO7NsFFJGkc2HAwFTM7DXG7DqZsZtXOnbEOzAKjnV4duAD2zOzcayKp6LkHShHOlVVJi5LePH1Jaknajs7NRQv/TBHYBwZiGANKkpbTEFgA+v7IbkkK2KQEovmK6Q0DU2kIPALzQD/tXzEHNDzsdBoCS2Z2ZGYfZvZpZifApocdSVqgDpw56lUPP5i0QM3MWo76HeCqB6clKYFXV9HMBLy7WkkLNGN6rh0IktYx/HN6Aj2BnkD4CX0BKg7mJrJ2MVcxMw5pP1DhXP6u1i35Bp3T880UWMLJAAAAAElFTkSuQmCC"
+                />
+              </defs>
+            </svg>
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <!-- SVG TikTok -->
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect width="32" height="32" fill="url(#pattern0_17_16)" />
+              <defs>
+                <pattern
+                  id="pattern0_17_16"
+                  patternContentUnits="objectBoundingBox"
+                  width="1"
+                  height="1"
+                >
+                  <use
+                    xlink:href="#image0_17_16"
+                    transform="scale(0.03125)"
+                  />
+                </pattern>
+                <image
+                  id="image0_17_16"
+                  width="32"
+                  height="32"
+                  preserveAspectRatio="none"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAf1JREFUWIXFlz1oFFEURs+TVRILXQUhROzUQq2UdGKlBPGnELXUQrSxESvF1kKwlAgSGyGFiBAQtUinNoJpFCsJWMRtNa4gaojHYtdl2X0zeTNjnK/buffd78yby70sVJQ66bCW1XUp55OSSqgBjNcJAHCkboDLaqgT4ABwvk4AgCn1YJ0AG4E59ULW51hrAIBR4D4wr15Sd6ob/ln1jDmQolH4PzeQq7UC+Am8qxPgFzAB3AA+V6qk7lKvqTPqC/WlerYvHuuBdl98k3pOfay2B3sgz3ivOpfRQNdXAfiWU7ep7rG7rBoZSReBu1nxKgohLAFLf38P9YB6FbhX0XzVHRAFUA8Dt4sUqArQe0u1AUwNQnX1A3gIzAMjwNuKgMMAwClgdyTnPXAyhPAxo0bsbYvfAHAmEm8DR0MIn1ILFlX/dU9E4tMlzYs1oZ1VuSMSf1XCvDhACEFgORI3ocaWyLPK7mSiPi8MwXPaT+hxU6Kpo9DOXA6v6CFZUY6A4ZjN9F8HgEAO3TCNsTiMpUk3D6VcljNSmy0je7XtcoSo16dPZ6d22xNcoHYOqNP/9DcdplNz6EG+P5x3MrZgugVxKHmBKw+1PsSw4BtPEcwWAXPcCZ3QCZK6UIrK8k62YAAAAASUVORK5CYII="
+                />
+              </defs>
+            </svg>
+            <i class="fab fa-tiktok" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <!-- SVG Instagram -->
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect width="32" height="32" fill="url(#pattern0_17_17)" />
+              <defs>
+                <pattern
+                  id="pattern0_17_17"
+                  patternContentUnits="objectBoundingBox"
+                  width="1"
+                  height="1"
+                >
+                  <use
+                    xlink:href="#image0_17_17"
+                    transform="scale(0.03125)"
+                  />
+                </pattern>
+                <image
+                  id="image0_17_17"
+                  width="32"
+                  height="32"
+                  preserveAspectRatio="none"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAVRJREFUWIXtlb9rFGEUhr+TyH0VZIUBCkVIgs3bwkMgArRBy7kUiI4okCuGmkSiYsQoBhgIOxFRBMRXGYf3TskO8mO1Xv7Awc9jsvpujTPTm+1e7d19Xr9HL2EFUiRb3wCbgBRgJ6gCfANuAtYHK+DvrsBqcErVPyO4vR5D1YEOYVYqpeB3IP3xWQNZzHwOd7XlnvQ4qz5GvgNnBy4bMeOKYqbdZ6a4lLUIX1vAcHjv+HOz3QMApoec76S1Pc61AuRAn7ikOqlXGASXCCpJk28j3HC/E5EXhQhL0AG4FLwyZ8VdcCzPgAMV4mLxRZ1zOYwGeFpgpG7vB+IdkRe+ZHnVeRs7FsAmQjHuQdT4VrCBFCFLXzX7hHeRmQp0GcgYskD0ghQRAc/0hEfhAlZ+7pJ+5RPgCdGAXOxhQvkpqugAAAABJRU5ErkJggg=="
+                />
+              </defs>
+            </svg>
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <!-- SVG Facebook -->
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <rect width="32" height="32" fill="url(#pattern0_17_18)" />
+              <defs>
+                <pattern
+                  id="pattern0_17_18"
+                  patternContentUnits="objectBoundingBox"
+                  width="1"
+                  height="1"
+                >
+                  <use
+                    xlink:href="#image0_17_18"
+                    transform="scale(0.03125)"
+                  />
+                </pattern>
+                <image
+                  id="image0_17_18"
+                  width="32"
+                  height="32"
+                  preserveAspectRatio="none"
+                  xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAVxJREFUWIXtlb9LxDAQhm9kCbxEAkwFUnCKEMqkMYgSQAYknkSU4D0qYcJkRXBHFKdrN0UlTk0WgTLOmZlNXd/vzkg53hy+JZcJS8rW2Hnx5thPsoA4F5fHnyRQfQw0AcEocXZfAHb4LXi4DdwoPe5Yp4GpNK3H7uW8iUNiLM9DyQCjAXuIJ4DqwX3GmI8xA6P0fIwD7QPVljZ5TA02oQXf9MXc3WZBuYv9b1hY8ESOcR9GlHHl8lg7hG2FUJ+pYodcga1y6pDQFyzoBgwJAp0DNqVGWUl4qqvmzy0xA4LG6pZFLfM/xtm2USeBqCxEDc+zNcTjUhh4vIKt47LBqILSpgNhCgApgS0cOQJMf5hCKm5W40Ka1qAfYwXRYrcsL6vNwWjHeA3JINwBh8JNjCTx4FwD0K/Ne1EMOr4N0Fc4sQ88Mpsv6UvnEjv/HmB3fDSH6LYzX1NuTP7g6g8U4sXeIEy2I2T0juTA0wErLhLCA9q/E1u9Evx4Vd9oFvw7QHJ4XOrslXoAAAAASUVORK5CYII="
+                />
+              </defs>
+            </svg>
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="footer-legal">
+          <p>
+            KaBuM! e o logo KaBuM! são marcas registradas da KaBuM!
+            Comércio Eletrônico S.A.
+          </p>
+          <p>Copyright © 2024 KaBuM! Comércio Eletrônico S.A. - Todos os direitos reservados.</p>
+          <p>São Paulo - SP - Brasil</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Carrinho de Compras - Kabum</title>
+</head>
+<body>
+  <header class="main-header">
+    <div class="top-bar container">
+      <div class="left-section">
+        <button class="menu-button" id="menuToggle" aria-label="Abrir menu de navegação">&#9776;</button>
+        <img src="logo.png" alt="Coimbra Express Logo" width="60" height="60" />
+        <div class="cep-info" aria-label="Informações de entrega por CEP">
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> A entrega será feita em :</span>
+          <a href="#" aria-label="Atualizar CEP">Atualizar CEP</a>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" aria-label="Pesquisar no site" action="#" method="get">
+        <label for="searchInput" class="visually-hidden">Pesquisar</label>
+        <input id="searchInput" name="q" type="search" placeholder="Pesquisar em coimbraexpress.com.br" />
+        <button class="search-button" type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="right-section">
+        <a href="/registro.html" class="login-button" aria-label="Fazer login">Faça seu login:</a>
+        <a href="carrinho.html" class="cart-button" aria-label="Abrir carrinho">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          Carrinho
+          <span class="cart-count" aria-label="Quantidade de itens no carrinho">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <div class="container">
+        <ul>
+          <li><a href="#">Todos</a></li>
+          <li><a href="index.html">Celulares</a></li>
+          <li><a href="fones.html">Fones</a></li>
+          <li><a href="carregadores.html">Carregadores</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Meu Carrinho</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Quantidade</th>
+          <th>Preço Unitário</th>
+          <th>Subtotal</th>
+          <th>Remover</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <img src="/iphone-16.jpg" alt="" />
+            iPhone 16 Pro Max Apple 256GB, Titânio Natural
+          </td>
+          <td><input type="number" value="1" min="1" /></td>
+          <td class="price">R$ 9.000,00</td>
+          <td class="price">R$ 9.000,00</td>
+          <td><span class="remove-btn" title="Remover produto">&#128465;</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="/iphone-15.jpg" alt="" />
+            iPhone 15 Apple 256GB, Preto
+          </td>
+          <td><input type="number" value="1" min="1" /></td>
+          <td class="price">R$ 4.000,00</td>
+          <td class="price">R$ 4.000,00</td>
+          <td><span class="remove-btn" title="Remover produto">&#128465;</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="/iphone-16-plus.jpg" alt="" />
+            iPhone 16 Plus Apple 256GB, Preto
+          </td>
+          <td><input type="number" value="1" min="1" /></td>
+          <td class="price">R$ 6.000,00</td>
+          <td class="price">R$ 6.000,00</td>
+          <td><span class="remove-btn" title="Remover produto">&#128465;</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary" aria-label="Resumo do Pedido">
+      <h3>Resumo do Pedido</h3>
+      <div class="row">
+        <span>Subtotal:</span>
+        <span class="price">R$ 19.000,00</span>
+      </div>
+      <div class="row">
+        <span>Frete:</span>
+        <span>R$ 0,00 (Grátis)</span>
+      </div>
+      <div class="row total">
+        <span>Total:</span>
+        <span class="price">R$ 19.000,00</span>
+      </div>
+      <button class="btn-finalize" aria-label="Finalizar Compra">Finalizar Compra</button>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4>Atendimento:</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+        <div class="footer-column">
+          <h4>Loja Física</h4>
+          <p>08:00 às 20:00 - Segunda à Sábado, horário</p>
+          <p>de Brasília (exceto Domingo e feriados)</p>
+        </div>
+        <div class="footer-column">
+          <h4>Vendas Pessoa Jurídica</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-media">
+          <p>Mídias sociais:</p>
+          <a href="#" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <i class="fab fa-tiktok" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="security-badges" aria-label="Selos de segurança">
+          <img src="/empresa-campeã.png" alt="Empresa Campeã" loading="lazy" height="30" />
+          <img src="/google.png" alt="Google Site Seguro" loading="lazy" height="30" />
+          <img src="site-blindado.png" alt="Site Blindado" loading="lazy" height="30" />
+          <img src="ebit.png" alt="Ebit" loading="lazy" height="30" />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

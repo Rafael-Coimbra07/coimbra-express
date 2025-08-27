@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Coimbra Express - Contato</title>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+</head>
+<body>
+  <header class="main-header">
+    <div class="top-bar container">
+      <div class="left-section">
+        <button class="menu-button" id="menuToggle" aria-label="Abrir menu de navegação">&#9776;</button>
+        <img src="logo.png" alt="Coimbra Express Logo" width="60" height="60" />
+        <div class="cep-info" aria-label="Informações de entrega por CEP">
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> A entrega será feita em :</span>
+          <a href="#" aria-label="Atualizar CEP">Atualizar CEP</a>
+        </div>
+      </div>
+
+      <form class="search-bar" role="search" aria-label="Pesquisar no site" action="#" method="get">
+        <label for="searchInput" class="visually-hidden">Pesquisar</label>
+        <input id="searchInput" name="q" type="search" placeholder="Pesquisar em coimbraexpress.com.br" />
+        <button class="search-button" type="submit" aria-label="Buscar">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="right-section">
+        <a href="/registro.html" class="login-button" aria-label="Fazer login">Faça seu login:</a>
+        <a href="carrinho.html" class="cart-button" aria-label="Abrir carrinho">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          Carrinho
+          <span class="cart-count" aria-label="Quantidade de itens no carrinho">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <div class="container">
+        <ul>
+          <li><a href="#">Todos</a></li>
+          <li><a href="index.html">Celulares</a></li>
+          <li><a href="fones.html">Fones</a></li>
+          <li><a href="carregadores.html">Carregadores</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contato-info" aria-label="Informações de contato">
+      <button>CONTATO</button>
+      <h2>Está com problemas?</h2>
+      <p>Nos te ajudamos, envie mais informações ao lado.</p>
+
+      <small>Entre em contato com a gente</small>
+      <p>
+        <svg aria-hidden="true" focusable="false" width="18" height="18" fill="#0053a6" viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        mande seu problema: <a href="mailto:contato@coimbraexpress.com.br">contato@coimbraexpress.com.br</a>
+      </p>
+    </section>
+
+    <form class="contato-form" aria-label="Formulário de contato">
+      <h3>Nos mande uma mensagem</h3>
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" placeholder="Nome completo" required />
+
+      <label for="email">Seu Email</label>
+      <input type="email" id="email" name="email" placeholder="Seu Email" required />
+
+      <label for="assunto">Assunto</label>
+      <input type="text" id="assunto" name="assunto" placeholder="Assunto" required />
+
+      <label for="detalhes">De mais detalhes</label>
+      <textarea id="detalhes" name="detalhes" placeholder="Detalhe seu problema" required></textarea>
+
+      <button type="submit">Enviar Mensagem</button>
+    </form>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h4>Atendimento:</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+        <div class="footer-column">
+          <h4>Loja Física</h4>
+          <p>08:00 às 20:00 - Segunda à Sábado, horário</p>
+          <p>de Brasília (exceto Domingo e feriados)</p>
+        </div>
+        <div class="footer-column">
+          <h4>Vendas Pessoa Jurídica</h4>
+          <p>08:00 às 20:00 - Segunda a Sexta;</p>
+          <p>09:00 às 15:00 - Sábado, horário de</p>
+          <p>Brasília (exceto Domingo e feriados).</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-media">
+          <p>Mídias sociais:</p>
+          <a href="#" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <i class="fab fa-tiktok" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="security-badges" aria-label="Selos de segurança">
+          <img src="/empresa-campeã.png" alt="Empresa Campeã" loading="lazy" height="30" />
+          <img src="/google.png" alt="Google Site Seguro" loading="lazy" height="30" />
+          <img src="site-blindado.png" alt="Site Blindado" loading="lazy" height="30" />
+          <img src="ebit.png" alt="Ebit" loading="lazy" height="30" />
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
